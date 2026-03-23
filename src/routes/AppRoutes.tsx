@@ -12,6 +12,7 @@ import Avatars from '../pages/UiElements/Avatars';
 import Badges from '../pages/UiElements/Badges';
 import Buttons from '../pages/UiElements/Buttons';
 import FormElements from '../pages/Forms/FormElements';
+import BasicTables from '../pages/Tables/BasicTables';
 
 export default function AppRoutes() {
   return (
@@ -27,7 +28,7 @@ export default function AppRoutes() {
         <Route path="/profile" element={<UserProfile />} />
         <Route path="/calendar" element={<UserProfile />} />
         <Route path="/form-elements" element={<FormElements />} />
-        <Route path="/tables" element={<UserProfile />} />
+        <Route path="/tables" element={<BasicTables />} />
 
         <Route path="/alerts" element={<Alerts />} />
         <Route path="/avatars" element={<Avatars />} />

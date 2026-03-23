@@ -6,6 +6,13 @@ import { addTransaction } from '../../accounts/accountSlice';
 import { payEMI } from '../loanSlice';
 import Button from '../../../components/ui/button/Button';
 import ComponentCard from '../../../components/commons/ComponentCard';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHeader,
+  TableRow,
+} from '../../../components/ui/table';
 
 interface LoanCardProps {
   loan: {
@@ -87,28 +94,26 @@ export default function LoanCard({ loan }: LoanCardProps) {
         }`}
       >
         {/* Header */}
-            <div className={`flex justify-between items-center px-6 py-5 border-b ${
-          isClosed ? ' border-success-500 ' : 'border-brand-500 '
-        }`}>
-              <h2 className="text-xl font-semibold text-gray-800">
-                {loan.name}
-              </h2>
+        <div
+          className={`flex justify-between items-center px-6 py-5 border-b ${
+            isClosed ? ' border-success-500 ' : 'border-brand-500 '
+          }`}
+        >
+          <h2 className="text-xl font-semibold text-gray-800">{loan.name}</h2>
 
-              <span
-                className={`px-3 py-1 text-xs font-semibold rounded-full ${
-                  isClosed
-                    ? 'bg-green-100 text-green-700'
-                    : 'bg-blue-100 text-blue-700'
-                }`}
-              >
-                {loan.status}
-              </span>
-            </div>
+          <span
+            className={`px-3 py-1 text-xs font-semibold rounded-full ${
+              isClosed
+                ? 'bg-green-100 text-green-700'
+                : 'bg-blue-100 text-blue-700'
+            }`}
+          >
+            {loan.status}
+          </span>
+        </div>
         <div className="p-6 flex justify-between gap-8">
           {/* LEFT SIDE */}
           <div className="flex-1 space-y-5">
-            
-
             {/* Financial Info */}
             <div className="grid grid-cols-2 gap-y-3 text-sm">
               <Info label="Principal Taken" value={loan.principalAmount} />
@@ -176,32 +181,70 @@ export default function LoanCard({ loan }: LoanCardProps) {
               title={`${selectedLoan.name} - Amortization Schedule`}
             >
               <div className={`max-h-[40vh] overflow-y-auto rounded-lg p-6`}>
-                <table className="w-full text-sm">
-                  <thead>
-                    <tr>
-                      <th>Month</th>
-                      <th>EMI</th>
-                      <th>Principal</th>
-                      <th>Interest</th>
-                      <th>Status</th>
-                      <th>Action</th>
-                    </tr>
-                  </thead>
-                  <tbody>
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableCell
+                        isHeader
+                        className="px-5 py-3 font-medium text-gray-500 text-start text-theme-xs"
+                      >
+                        Month
+                      </TableCell>
+                      <TableCell
+                        isHeader
+                        className="px-5 py-3 font-medium text-gray-500 text-start text-theme-xs"
+                      >
+                        EMI
+                      </TableCell>
+                      <TableCell
+                        isHeader
+                        className="px-5 py-3 font-medium text-gray-500 text-start text-theme-xs"
+                      >
+                        Principal
+                      </TableCell>
+                      <TableCell
+                        isHeader
+                        className="px-5 py-3 font-medium text-gray-500 text-start text-theme-xs"
+                      >
+                        Interest
+                      </TableCell>
+                      <TableCell
+                        isHeader
+                        className="px-5 py-3 font-medium text-gray-500 text-start text-theme-xs"
+                      >
+                        Status
+                      </TableCell>
+                      <TableCell
+                        isHeader
+                        className="px-5 py-3 font-medium text-gray-500 text-start text-theme-xs"
+                      >
+                        Action
+                      </TableCell>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
                     {schedule.map((row) => (
-                      <tr key={row.monthIndex}>
-                        <td>{row.monthIndex}</td>
-                        <td>₹{row.emi.toFixed(0)}</td>
-                        <td>₹{row.principal.toFixed(0)}</td>
-                        <td>₹{row.interest.toFixed(0)}</td>
-                        <td>
+                      <TableRow key={row.monthIndex}>
+                        <TableCell className="px-4 py-3 text-gray-500 text-start text-theme-sm">
+                          {row.monthIndex}
+                        </TableCell>
+                        <TableCell className="px-4 py-3 text-gray-500 text-start text-theme-sm">
+                          ₹{row.emi.toFixed(0)}
+                        </TableCell>
+                        <TableCell className="px-4 py-3 text-gray-500 text-start text-theme-sm">
+                          ₹{row.principal.toFixed(0)}
+                        </TableCell>
+                        <TableCell className="px-4 py-3 text-gray-500 text-start text-theme-sm">
+                          ₹{row.interest.toFixed(0)}
+                        </TableCell>
+                        <TableCell className="px-4 py-3 text-gray-500 text-start text-theme-sm">
                           {row.isPaid ? (
                             <span className="text-green-600">Paid</span>
                           ) : (
                             <span className="text-yellow-600">Yet to Pay</span>
                           )}
-                        </td>
-                        <td>
+                        </TableCell>
+                        <TableCell className="px-4 py-3 text-gray-500 text-start text-theme-sm">
                           {!row.isPaid && selectedLoan.status === 'ACTIVE' && (
                             <button
                               onClick={() =>
@@ -215,11 +258,11 @@ export default function LoanCard({ loan }: LoanCardProps) {
                               Pay
                             </button>
                           )}
-                        </td>
-                      </tr>
+                        </TableCell>
+                      </TableRow>
                     ))}
-                  </tbody>
-                </table>
+                  </TableBody>
+                </Table>
               </div>
             </ComponentCard>
           </div>
