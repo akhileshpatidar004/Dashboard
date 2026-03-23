@@ -4,6 +4,8 @@ import { selectLoanDetails, selectLoanSchedule } from '../loanSelectors';
 import { useAppDispatch, useAppSelector } from '../../../app/hooks';
 import { addTransaction } from '../../accounts/accountSlice';
 import { payEMI } from '../loanSlice';
+import Button from '../../../components/ui/button/Button';
+import ComponentCard from '../../../components/commons/ComponentCard';
 
 interface LoanCardProps {
   loan: {
@@ -79,21 +81,15 @@ export default function LoanCard({ loan }: LoanCardProps) {
 
   return (
     <div>
-      <div className="relative bg-white rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden">
-        {/* Gradient Top Strip */}
-        <div
-          className={`h-2 ${
-            isClosed
-              ? 'bg-gradient-to-r from-green-400 to-emerald-600'
-              : 'bg-gradient-to-r from-blue-400 to-indigo-600'
-          }`}
-        />
-
-        <div className="p-6 flex justify-between gap-8">
-          {/* LEFT SIDE */}
-          <div className="flex-1 space-y-5">
-            {/* Header */}
-            <div className="flex justify-between items-center">
+      <div
+        className={`relative rounded-2xl  overflow-hidden ${
+          isClosed ? 'border border-success-500 ' : 'border border-brand-500 '
+        }`}
+      >
+        {/* Header */}
+            <div className={`flex justify-between items-center px-6 py-5 border-b ${
+          isClosed ? ' border-success-500 ' : 'border-brand-500 '
+        }`}>
               <h2 className="text-xl font-semibold text-gray-800">
                 {loan.name}
               </h2>
@@ -108,13 +104,21 @@ export default function LoanCard({ loan }: LoanCardProps) {
                 {loan.status}
               </span>
             </div>
+        <div className="p-6 flex justify-between gap-8">
+          {/* LEFT SIDE */}
+          <div className="flex-1 space-y-5">
+            
 
             {/* Financial Info */}
             <div className="grid grid-cols-2 gap-y-3 text-sm">
               <Info label="Principal Taken" value={loan.principalAmount} />
               <Info label="Total Payable" value={loan.totalPayable} />
               <Info label="Total Interest" value={loan.totalInterest} />
-              <Info label="Principal Paid" value={loan.principalPaid} />
+              <Info
+                label="Principal Paid"
+                value={loan.principalPaid}
+                color="text-success-500"
+              />
               <Info
                 label="Remaining Balance"
                 value={loan.remainingBalance}
@@ -132,79 +136,92 @@ export default function LoanCard({ loan }: LoanCardProps) {
 
             {/* Button */}
             <div className="pt-2">
-              <button
+              {/* <button
                 onClick={() =>
                   onViewScheduleTable(selectedLoanId ? null : loan.id)
                 }
                 className="bg-gray-900 text-white px-5 py-2 rounded-lg text-sm hover:bg-gray-800 transition"
               >
                 View Schedule
-              </button>
+              </button> */}
+
+              <Button
+                size="sm"
+                variant="outline"
+                outlineColor={
+                  isClosed
+                    ? 'border-success-500 text-success-700'
+                    : 'border-brand-500 text-brand-500'
+                }
+                onClick={() =>
+                  onViewScheduleTable(selectedLoanId ? null : loan.id)
+                }
+              >
+                View Schedule
+              </Button>
             </div>
           </div>
 
           {/* RIGHT SIDE */}
-          <div className="flex flex-col items-center justify-center min-w-[160px] bg-gray-50 rounded-xl p-4">
-            <CircularProgress percentage={loan.progress} />
+          <div className="flex flex-col items-center justify-center min-w-[160px]  rounded-xl p-4   ">
+            <CircularProgress percentage={loan.progress} isClosed={isClosed} />
             <span className="text-xs text-gray-500 mt-2">Loan Completion</span>
           </div>
         </div>
 
         {/* ===== AMORTIZATION MODAL ===== */}
         {selectedLoan && (
-          <div className="-mt-5 mb-5">
-            <div className="bg-white max-h-[40vh] overflow-y-auto rounded-lg p-6">
-              <div className="flex justify-between items-center mb-4">
-                <h2 className="text-lg font-semibold">
-                  {selectedLoan.name} - Amortization Schedule
-                </h2>
-              </div>
-
-              <table className="w-full text-sm">
-                <thead>
-                  <tr>
-                    <th>Month</th>
-                    <th>EMI</th>
-                    <th>Principal</th>
-                    <th>Interest</th>
-                    <th>Status</th>
-                    <th>Action</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {schedule.map((row) => (
-                    <tr key={row.monthIndex}>
-                      <td>{row.monthIndex}</td>
-                      <td>₹{row.emi.toFixed(0)}</td>
-                      <td>₹{row.principal.toFixed(0)}</td>
-                      <td>₹{row.interest.toFixed(0)}</td>
-                      <td>
-                        {row.isPaid ? (
-                          <span className="text-green-600">Paid</span>
-                        ) : (
-                          <span className="text-yellow-600">Yet to Pay</span>
-                        )}
-                      </td>
-                      <td>
-                        {!row.isPaid && selectedLoan.status === 'ACTIVE' && (
-                          <button
-                            onClick={() =>
-                              handlePayEMIForMonth(
-                                selectedLoan.id,
-                                row.monthIndex,
-                              )
-                            }
-                            className="text-blue-600"
-                          >
-                            Pay
-                          </button>
-                        )}
-                      </td>
+          <div className="m-6">
+            <ComponentCard
+              title={`${selectedLoan.name} - Amortization Schedule`}
+            >
+              <div className={`max-h-[40vh] overflow-y-auto rounded-lg p-6`}>
+                <table className="w-full text-sm">
+                  <thead>
+                    <tr>
+                      <th>Month</th>
+                      <th>EMI</th>
+                      <th>Principal</th>
+                      <th>Interest</th>
+                      <th>Status</th>
+                      <th>Action</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                  </thead>
+                  <tbody>
+                    {schedule.map((row) => (
+                      <tr key={row.monthIndex}>
+                        <td>{row.monthIndex}</td>
+                        <td>₹{row.emi.toFixed(0)}</td>
+                        <td>₹{row.principal.toFixed(0)}</td>
+                        <td>₹{row.interest.toFixed(0)}</td>
+                        <td>
+                          {row.isPaid ? (
+                            <span className="text-green-600">Paid</span>
+                          ) : (
+                            <span className="text-yellow-600">Yet to Pay</span>
+                          )}
+                        </td>
+                        <td>
+                          {!row.isPaid && selectedLoan.status === 'ACTIVE' && (
+                            <button
+                              onClick={() =>
+                                handlePayEMIForMonth(
+                                  selectedLoan.id,
+                                  row.monthIndex,
+                                )
+                              }
+                              className="text-blue-600"
+                            >
+                              Pay
+                            </button>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </ComponentCard>
           </div>
         )}
       </div>
@@ -217,17 +234,19 @@ function Info({
   label,
   value,
   highlight,
+  color,
 }: {
   label: string;
   value: number;
   highlight?: boolean;
+  color?: string;
 }) {
   return (
     <div>
       <p className="text-gray-500">{label}</p>
       <p
         className={`font-semibold ${
-          highlight ? 'text-red-600' : 'text-gray-800'
+          highlight ? 'text-red-600' : color ? color : 'text-gray-800'
         }`}
       >
         ₹{value.toLocaleString()}

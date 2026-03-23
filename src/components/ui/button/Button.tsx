@@ -9,6 +9,7 @@ interface ButtonProps {
   onClick?: () => void;
   disabled?: boolean;
   className?: string;
+  outlineColor?: string
 }
 
 function Button({
@@ -20,6 +21,7 @@ function Button({
   size = 'md',
   startIcon,
   variant = 'primary',
+  outlineColor = ''
 }: ButtonProps) {
   const sizeClasses = {
     sm: "px-4 py-3 text-sm",
@@ -30,7 +32,7 @@ function Button({
     primary:
       'bg-brand-500 text-white shadow-theme-xs hover:bg-brand-600 disabled:bg-brand-300',
     outline:
-      'bg-white text-gray-700 ring-1 ring-inset ring-gray-300 hover:bg-gray-50',
+      `bg-white   hover:bg-gray-50 border ${outlineColor ? outlineColor : "ring-1 ring-inset ring-gray-300 text-gray-700"}`,
   };
 
   return (
